@@ -80,7 +80,7 @@ PATHS = {
         BASE, "data", "Merged_Classification_QM_noOPT_features_withlabel.csv"
     ),
     "split_dir": os.path.join(BASE, "data", "splits"),
-    "gb3_preds": os.path.join(BASE, "predictions", "graphB3.csv"),
+    "gb3_preds": os.path.join(BASE, "data", "graphb3_preds.csv"),
     "outdir": os.path.join(BASE, "reproduction"),
 }
 
