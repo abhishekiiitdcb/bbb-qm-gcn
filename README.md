@@ -185,7 +185,7 @@ through its own inference script, over the SMILES of `test_mol_df.xlsx`.
 ## Citation
 
 ```
-[Zenodo concept DOI]
+[https://doi.org/10.5281/zenodo.25002128]
 ```
 
 Cite the concept DOI, which always resolves to the latest version.
