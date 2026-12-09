@@ -18,7 +18,7 @@ depends on how well the baseline was trained. Under an under-trained baseline
 they appear to help substantially; once the baseline is corrected, the same
 descriptors add nothing.
 
-## Which script produces which table
+## Which script produces which table or figure
 
 | Manuscript | Script | Stage |
 |---|---|---|
@@ -28,6 +28,7 @@ descriptors add nothing.
 | Table 5, LightGBM rows | `code/all_ml_run.py` | `tables` → `paired_lgbm` |
 | Table 6 | `code/allgcnrun.py` | `tables` → `tab_configs` |
 | Table S1 | `code/allgcnrun.py` | `graphb3` |
+| Figure S3 | `code/plot_top_ml_features.py` | runs after `all_ml_run.py` |
 
 Table 5 is split across both scripts. Running only one of them produces a
 partial table, which is expected rather than a failure.
@@ -110,6 +111,15 @@ Models run cheapest first and are skipped if their results already exist, so an
 interrupted job resumes where it stopped. A model that fails does not abort the
 others. Pass `--force` to recompute.
 
+**5. Figure S3, feature importance.** Reads
+`results_classical_ml/feature_importance/importance_*.csv`, which step 4
+writes, so `all_ml_run.py` has to have run first. The script stops with a
+message naming the directory if those files are not there.
+
+```bash
+python3 code/plot_top_ml_features.py
+```
+
 ## Evaluation protocol
 
 The test set is the fixed 1771 molecules of the reference model's
@@ -146,17 +156,24 @@ code/
   merge_descriptors.py     joins the three descriptor blocks and the B3DB labels
   allgcnrun.py             graph networks, Tables 3, 5 (GCN rows), 6 and S1
   all_ml_run.py            classical models, Tables 4 and 5 (LightGBM rows)
+  plot_top_ml_features.py  Figure S3, top-20 feature importance, three tree ensembles
 data/
   mol2_files.zip           the unoptimised geometries, one .mol2 per compound
   splits/                  the reference model's train and test molecule lists
   Merged_Classification_QM_noOPT_features_withlabel.csv
+                           the 27 QM descriptors joined to the B3DB labels
   Merged_Classification_Water_Octanol_noOPT_Quantum_des.csv
+                           the raw ORCA descriptor table, both solvents
   qm_surface_Oct.csv       Multiwfn surface descriptors, octanol
   qm_surface_Water.csv     Multiwfn surface descriptors, water
   B3DB_classification.xlsx the published label table
   graphb3_preds.csv        the reference model's predictions on the test set
 predictions/               per-seed test predictions for every arm
 ```
+
+The large merged table that step 2 writes,
+`data/Merged_Classification_QM_Mordred_QMPSA_noOPT_features_withlabel.csv`, is
+not tracked in git. Rebuild it with steps 1 and 2, or take it from Zenodo.
 
 ### Geometries
 
@@ -175,6 +192,12 @@ included rather than a generation script alone.
 
 Curation drops any column more than 5% missing and any constant column.
 
+**Column naming.** `Free_Energy_Water` and `Free_Energy_Oct` hold the SMD
+cavity, dispersion and solvent-structure correction (G_cds, kcal/mol), not a
+solvation free energy, and `PE/KE_*` holds the virial ratio. The CSV columns
+keep these names so the scripts and the archived data stay consistent; the
+manuscript calls them G_cds and the virial ratio in Table 2 and Figure S3.
+
 ## Data source
 
 B3DB is from Meng et al. (2021). The train and test molecule lists in
@@ -185,7 +208,7 @@ through its own inference script, over the SMILES of `test_mol_df.xlsx`.
 ## Citation
 
 ```
-[https://doi.org/10.5281/zenodo.25002128]
+https://doi.org/10.5281/zenodo.25002128
 ```
 
 Cite the concept DOI, which always resolves to the latest version.
