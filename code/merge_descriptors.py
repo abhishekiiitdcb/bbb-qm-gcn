@@ -2,8 +2,8 @@
 """
 merge_descriptors.py -- build the merged descriptor table for
 
-  "Baseline Training Quality Confounds the Apparent Benefit of
-   Quantum-Mechanical Descriptors in Blood-Brain Barrier Models"
+  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
+   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
 
 Joins the three descriptor blocks and the B3DB labels into the single wide CSV
 that all_ml_run.py reads. Run make_mordred.py first, since its output is one of

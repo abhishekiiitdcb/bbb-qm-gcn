@@ -2,41 +2,46 @@
 
 Code, descriptors and per-seed predictions for
 
-**"Baseline Training Quality Confounds the Apparent Benefit of
-Quantum-Mechanical Descriptors in Blood-Brain Barrier Models"**
+**"Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
+Graph Neural Networks and Machine Learning Models at Comparable Accuracy"**
 
 Abhishek Tripathi, IIIT-Delhi.
 
-Twenty-seven solvent-resolved quantum-chemical descriptors and twenty-eight
-Multiwfn molecular-surface descriptors are tested as an addition to graph
-convolutional networks and to six classical algorithms for blood-brain barrier
-permeability classification on B3DB, benchmarked against a published reference
-model under a matched evaluation protocol.
+Release v1.1.0.
 
-The central result is that the apparent benefit of the quantum descriptors
-depends on how well the baseline was trained. Under an under-trained baseline
-they appear to help substantially; once the baseline is corrected, the same
-descriptors add nothing.
+Twenty-seven solvent-resolved quantum-chemical descriptors and twenty-eight
+Multiwfn molecular-surface descriptors are benchmarked with six classical
+machine-learning algorithms and graph convolutional networks for blood-brain
+barrier permeability classification on B3DB under a fixed evaluation protocol.
+
+The central result is constructive. The 27 QM descriptors alone exceed 0.80
+accuracy under every classical algorithm tested, reaching up to 0.850 accuracy
+and AUC 0.908. Combined with Mordred descriptors or with a graph network, they
+reach AUC 0.939 to 0.946 and accuracy 0.875 to 0.880, comparable to a published
+graph model on the same fixed benchmark.
 
 ## Which script produces which table or figure
 
-| Manuscript | Script | Stage |
+| Manuscript | Script | Stage / output |
 |---|---|---|
-| Table 3 | `code/allgcnrun.py` | `tables` → `tab_neural` |
-| Table 4 | `code/all_ml_run.py` | `tables` → `tab_classical` |
-| Table 5, GCN rows | `code/allgcnrun.py` | `tables` → `paired_gnn` |
-| Table 5, LightGBM rows | `code/all_ml_run.py` | `tables` → `paired_lgbm` |
-| Table 6 | `code/allgcnrun.py` | `tables` → `tab_configs` |
-| Table S1 | `code/allgcnrun.py` | `graphb3` |
+| Table 2 | `code/all_ml_run.py` | `tables` → `tab_classical` |
+| Table 3 | not script-generated | literature comparison, values from cited sources |
+| Table S1 | not script-generated | descriptor definitions; source columns in `data/` |
+| Table S2 | `code/allgcnrun.py` | `tables` → `tab_neural` |
+| Table S3 | `code/allgcnrun.py` | `tables` → `tab_configs` |
+| Figure S4, paired effects | `code/allgcnrun.py`, `code/all_ml_run.py` | `tables` → `paired_gnn`, `paired_lgbm` |
 | Figure S3 | `code/plot_top_ml_features.py` | runs after `all_ml_run.py` |
 
-Table 5 is split across both scripts. Running only one of them produces a
-partial table, which is expected rather than a failure.
+Paired effect sizes are shown in Figure S4 and quoted in the text rather than in
+a numbered table. Running only one of the two scripts that produce paired
+statistics gives a partial set of comparisons, which is expected rather than a
+failure.
 
 ## Reproducing the tables without retraining
 
-Everything reported in Tables 3, 5, 6 and S1 can be recomputed from the files in
-`predictions/`, with no GPU and no training. Each file holds the fixed
+Everything reported in Tables 2, S2 and S3 can be recomputed from the files in
+`predictions/`, with no GPU and no training. The paired effect sizes of Figure S4
+and the text can be recomputed from the same files. Each file holds the fixed
 1771-molecule test set with the true label and one probability column per seed:
 
 ```
@@ -48,16 +53,16 @@ NO., SMILES, y_true, seed0 ... seed9
 own inference script, is `data/graphb3_preds.csv`, so the reference model's
 repository is not needed to recompute anything here.
 
-File naming: `cfg{a,b,c}` is the training configuration from Table 6, and the
+File naming: `cfg{a,b,c}` is the training configuration from Table S3, and the
 suffix is the descriptor arm.
 
 | File | Configuration | Arm |
 |---|---|---|
-| `GNN_cfga_graph.csv` | (a) under-trained, GCNConv×3, batch 1024, scheduler 0.5 | graph only |
+| `GNN_cfga_graph.csv` | (a) larger batch, GCNConv×3, batch 1024, scheduler 0.5 | graph only |
 | `GNN_cfga_qm.csv` | (a) | graph + 27 QM |
 | `GNN_cfgb_graph.csv` | (b) batch corrected, GCNConv×3, batch 32, scheduler 0.5 | graph only |
 | `GNN_cfgb_qm.csv` | (b) | graph + 27 QM |
-| `GNN_cfgc_graph.csv` | (c) fully corrected, GraphConv×4, batch 32, scheduler 0.95 | graph only |
+| `GNN_cfgc_graph.csv` | (c) reference operator, GraphConv×4, batch 32, scheduler 0.95 | graph only |
 | `GNN_cfgc_qm.csv` | (c) | graph + 27 QM |
 | `GNN_cfgc_graph_noposw.csv` | (c) | graph only, no positive-class weighting |
 | `graphB3.csv` | reference model, released weights | graph only |
@@ -154,8 +159,8 @@ put those seven `NO.` values in `EXCLUDE_NO` near the top of `all_ml_run.py`.
 code/
   make_mordred.py          Mordred 1D/2D/3D descriptors from the mol2 geometries
   merge_descriptors.py     joins the three descriptor blocks and the B3DB labels
-  allgcnrun.py             graph networks, Tables 3, 5 (GCN rows), 6 and S1
-  all_ml_run.py            classical models, Tables 4 and 5 (LightGBM rows)
+  allgcnrun.py             graph networks, Tables S2 and S3, paired GCN statistics
+  all_ml_run.py            classical models, Table 2, paired LightGBM statistics
   plot_top_ml_features.py  Figure S3, top-20 feature importance, three tree ensembles
 data/
   mol2_files.zip           the unoptimised geometries, one .mol2 per compound
@@ -196,7 +201,7 @@ Curation drops any column more than 5% missing and any constant column.
 cavity, dispersion and solvent-structure correction (G_cds, kcal/mol), not a
 solvation free energy, and `PE/KE_*` holds the virial ratio. The CSV columns
 keep these names so the scripts and the archived data stay consistent; the
-manuscript calls them G_cds and the virial ratio in Table 2 and Figure S3.
+manuscript calls them G_cds and the virial ratio in Table S1 and Figure S3.
 
 ## Data source
 
@@ -208,7 +213,7 @@ through its own inference script, over the SMILES of `test_mol_df.xlsx`.
 ## Citation
 
 ```
-https://doi.org/10.5281/zenodo.25002128
+https://doi.org/10.5281/zenodo.25002127
 ```
 
 Cite the concept DOI, which always resolves to the latest version.

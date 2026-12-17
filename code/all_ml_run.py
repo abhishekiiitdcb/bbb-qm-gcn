@@ -2,16 +2,16 @@
 """
 all_ml_run.py -- classical half of the reproduction for
 
-  "Baseline Training Quality Confounds the Apparent Benefit of
-   Quantum-Mechanical Descriptors in Blood-Brain Barrier Models"
+  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
+   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
 
 PRODUCES
-    Table 4    tab_classical     six algorithms across six descriptor blocks
-    Table 5    paired_lgbm       the four gradient-boosting rows
+    Table 2    tab_classical     six algorithms across six descriptor blocks
+    paired_lgbm                 paired LightGBM AUC comparisons (Figure S4/text)
 
-The graph networks of Table 3, Table 6 and the six GCN rows of Table 5 are
-produced by allgcnrun.py and are not computed here. Both scripts use the same
-molecule split, so their rows are directly comparable.
+The graph networks of Table S2 and Table S3, and the paired GCN statistics of
+Figure S4, are produced by allgcnrun.py and are not computed here. Both scripts
+use the same molecule split, so their rows are directly comparable.
 
 ALGORITHMS
     LightGBM, ExtraTrees, RandomForest, MLP, SVM-RBF, kNN. Library defaults
@@ -872,7 +872,7 @@ def stage_tables(args):
     write_latex(
         t4,
         os.path.join(tabdir, "tab_classical.tex"),
-        "Six algorithms across six descriptor blocks on the fixed scenario~A "
+        "Six algorithms across six descriptor blocks on the fixed "
         "test set ($n=1771$). All rows use library default hyperparameters with "
         "no tuning, the same per-seed 4823-molecule training partition as the "
         "neural models, and ten seeds. Feature counts after curation are given "
@@ -924,8 +924,8 @@ def stage_tables(args):
             "boosting. These rows are paired bootstraps on the seed-averaged "
             "test predictions (2000 resamples), so the difference is not "
             "exactly the difference of the two preceding columns, which are "
-            "means of the per-seed values. The graph-network rows of "
-            "Table~\\ref{tab:qmeffect} come from allgcnrun.py.",
+            "means of the per-seed values. The paired graph-network "
+            "comparisons come from allgcnrun.py.",
             "tab:qmeffect-lgbm",
         )
         LOG(f"  paired_lgbm: {len(t5)} rows")

@@ -2,8 +2,8 @@
 """
 make_mordred.py -- Mordred descriptor block for
 
-  "Baseline Training Quality Confounds the Apparent Benefit of
-   Quantum-Mechanical Descriptors in Blood-Brain Barrier Models"
+  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
+   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
 
 Computes Mordred 1D, 2D and 3D descriptors for every .mol2 geometry and writes
 one wide CSV. This is the Mordred half of the merged descriptor table that

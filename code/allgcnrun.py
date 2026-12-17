@@ -2,18 +2,19 @@
 """
 allgcnrun.py -- graph-network half of the reproduction for
 
-  "Baseline Training Quality Confounds the Apparent Benefit of
-   Quantum-Mechanical Descriptors in Blood-Brain Barrier Models"
+  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
+   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
 
 PRODUCES
-    Table 3    tab_neural    reference model and the three training configurations
-    Table 5    paired_gnn    the six GCN rows (MCC and accuracy)
-    Table 6    tab_configs   the QM effect across configurations, with CI
-    Table S1   graphB3_reproduced.csv
+    Table S2   tab_neural    reference model and the three training configurations
+    Table S3   tab_configs   the QM effect across configurations, with CI
+    Figure S4  paired_gnn    paired GCN effect sizes (MCC and accuracy)
+    graphB3_reproduced.csv   reproduced reference metrics
 
-The classical models of Table 4, and the four LightGBM rows of Table 5, are
-produced by master_run.py and are not computed here. Both scripts use the same
-molecule split, so their rows are directly comparable.
+The classical models of Table 2, the paired LightGBM comparisons, and the
+gradient-boosting rows underlying Figure S4 are produced by all_ml_run.py and
+are not computed here. Both scripts use the same molecule split, so their rows
+are directly comparable.
 
 SPLIT
     graphB3's own molecule lists, matched on the B3DB record number "NO.".
@@ -135,7 +136,7 @@ GRAPHB3_PUBLISHED = {
 
 GNN_CONFIGS = {
     "a": dict(
-        name="under-trained",
+        name="larger batch",
         conv="gcn",
         batch=1024,
         sched_factor=0.5,
@@ -149,7 +150,7 @@ GNN_CONFIGS = {
         label="GCNConv$\\times$3",
     ),
     "c": dict(
-        name="fully corrected",
+        name="reference operator",
         conv="graphconv",
         batch=32,
         sched_factor=0.95,
@@ -790,7 +791,7 @@ def stage_tables(args):
         tn,
         os.path.join(tabdir, "tab_neural.tex"),
         "The reference model and the three training configurations, on the "
-        "fixed scenario~A test set ($n=1771$). GCN rows are means $\\pm$ SD "
+        "fixed test set ($n=1771$). GCN rows are means $\\pm$ SD "
         "over ten seeds sharing identical train/validation divisions; the "
         "reproduced reference row is a single released checkpoint and "
         "therefore has no spread.",
@@ -821,8 +822,8 @@ def stage_tables(args):
             tq,
             os.path.join(tabdir, "paired_gnn.tex"),
             "The effect of adding the 27 QM descriptors to the graph network, "
-            "measured in matched pairs across ten seeds. The gradient-boosting "
-            "rows of Table~\\ref{tab:qmeffect} come from master\\_run.py.",
+            "measured in matched pairs across ten seeds. The paired "
+            "gradient-boosting comparisons come from all\\_ml\\_run.py.",
             "tab:qmeffect-gnn",
         )
         LOG(f"  paired_gnn: {len(tq)} rows")
