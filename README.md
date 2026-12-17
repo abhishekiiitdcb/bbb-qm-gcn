@@ -7,7 +7,7 @@ Graph Neural Networks and Machine Learning Models at Comparable Accuracy"**
 
 Abhishek Tripathi, IIIT-Delhi.
 
-Release v1.1.0.
+Release v1.0.0.
 
 Twenty-seven solvent-resolved quantum-chemical descriptors and twenty-eight
 Multiwfn molecular-surface descriptors are benchmarked with six classical
