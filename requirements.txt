@@ -1,0 +1,24 @@
+# Core scientific stack
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+openpyxl
+
+# Graph networks and molecular parsing
+torch
+torch-geometric
+deepchem
+rdkit
+
+# Mordred descriptors (maintained fork; imports as `mordred`)
+mordredcommunity
+
+# Figures
+matplotlib
+
+# Optional but recommended for make_mordred.py:
+#   conda install -c conda-forge openbabel
+# Versions are intentionally unpinned for cross-platform compatibility.
+# For GPU training, install the torch build matching your CUDA toolkit first.
