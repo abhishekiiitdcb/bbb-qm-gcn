@@ -2,8 +2,8 @@
 """
 merge_descriptors.py -- build the merged descriptor table for
 
-  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
-   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
+  "Quantum-Mechanical Descriptors for Blood–Brain Barrier Classification:
+   Combining DFT Features with Classical Classifiers and Graph Networks"
 
 Joins the three descriptor blocks and the B3DB labels into the single wide CSV
 that all_ml_run.py reads. Run make_mordred.py first, since its output is one of

@@ -6,7 +6,7 @@ Only RandomForest, ExtraTrees and LightGBM are included.
 Reads   <BASE>/results_classical_ml/feature_importance/importance_*.csv
 Writes  <BASE>/figures/top_features_top3model/
     top20_<model>.png / .pdf        one figure per model
-    top20_all_models.png / .pdf     1x3 grid, Figure S3 of the manuscript
+    top20_all_models.png / .pdf     1x3 grid, Figure S2 of the manuscript
 
 BASE defaults to the parent of the directory holding this script, so a clone
 of the repository works with no edit. Override with the BBB_BASE environment

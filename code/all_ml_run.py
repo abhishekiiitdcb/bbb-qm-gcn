@@ -2,15 +2,15 @@
 """
 all_ml_run.py -- classical half of the reproduction for
 
-  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
-   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
+  "Quantum-Mechanical Descriptors for Blood–Brain Barrier Classification:
+   Combining DFT Features with Classical Classifiers and Graph Networks"
 
 PRODUCES
     Table 2    tab_classical     six algorithms across six descriptor blocks
-    paired_lgbm                 paired LightGBM AUC comparisons (Figure S4/text)
+    paired_lgbm                 paired LightGBM AUC comparisons (Figure S3/text)
 
 The graph networks of Table S2 and Table S3, and the paired GCN statistics of
-Figure S4, are produced by allgcnrun.py and are not computed here. Both scripts
+Figure S3, are produced by allgcnrun.py and are not computed here. Both scripts
 use the same molecule split, so their rows are directly comparable.
 
 ALGORITHMS

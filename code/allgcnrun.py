@@ -2,17 +2,17 @@
 """
 allgcnrun.py -- graph-network half of the reproduction for
 
-  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
-   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
+  "Quantum-Mechanical Descriptors for Blood–Brain Barrier Classification:
+   Combining DFT Features with Classical Classifiers and Graph Networks"
 
 PRODUCES
     Table S2   tab_neural    reference model and the three training configurations
     Table S3   tab_configs   the QM effect across configurations, with CI
-    Figure S4  paired_gnn    paired GCN effect sizes (MCC and accuracy)
+    Figure S3  paired_gnn    paired GCN effect sizes (MCC and accuracy)
     graphB3_reproduced.csv   reproduced reference metrics
 
 The classical models of Table 2, the paired LightGBM comparisons, and the
-gradient-boosting rows underlying Figure S4 are produced by all_ml_run.py and
+gradient-boosting rows underlying Figure S3 are produced by all_ml_run.py and
 are not computed here. Both scripts use the same molecule split, so their rows
 are directly comparable.
 

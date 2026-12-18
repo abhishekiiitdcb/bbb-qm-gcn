@@ -2,8 +2,8 @@
 """
 make_mordred.py -- Mordred descriptor block for
 
-  "Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
-   Graph Neural Networks and Machine Learning Models at Comparable Accuracy"
+  "Quantum-Mechanical Descriptors for Blood–Brain Barrier Classification:
+   Combining DFT Features with Classical Classifiers and Graph Networks"
 
 Computes Mordred 1D, 2D and 3D descriptors for every .mol2 geometry and writes
 one wide CSV. This is the Mordred half of the merged descriptor table that

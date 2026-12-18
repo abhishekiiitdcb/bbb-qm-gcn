@@ -2,8 +2,8 @@
 
 Code, descriptors and per-seed predictions for
 
-**"Quantum-Mechanical Descriptors for Blood-Brain Barrier Classification:
-Graph Neural Networks and Machine Learning Models at Comparable Accuracy"**
+**"Quantum-Mechanical Descriptors for Blood–Brain Barrier Classification:
+Combining DFT Features with Classical Classifiers and Graph Networks"**
 
 Abhishek Tripathi, IIIT-Delhi.
 
@@ -14,9 +14,9 @@ Multiwfn molecular-surface descriptors are benchmarked with six classical
 machine-learning algorithms and graph convolutional networks for blood-brain
 barrier permeability classification on B3DB under a fixed evaluation protocol.
 
-The central result is constructive. The 27 QM descriptors alone exceed 0.80
-accuracy under every classical algorithm tested, reaching up to 0.850 accuracy
-and AUC 0.908. Combined with Mordred descriptors or with a graph network, they
+The central result is that the 27 QM descriptors alone exceed 0.80 accuracy
+under every classical algorithm tested, reaching up to 0.850 accuracy and AUC
+0.908. Combined with Mordred descriptors or with a graph network, they
 reach AUC 0.939 to 0.946 and accuracy 0.875 to 0.880, comparable to a published
 graph model on the same fixed benchmark.
 
@@ -29,10 +29,10 @@ graph model on the same fixed benchmark.
 | Table S1 | not script-generated | descriptor definitions; source columns in `data/` |
 | Table S2 | `code/allgcnrun.py` | `tables` → `tab_neural` |
 | Table S3 | `code/allgcnrun.py` | `tables` → `tab_configs` |
-| Figure S4, paired effects | `code/allgcnrun.py`, `code/all_ml_run.py` | `tables` → `paired_gnn`, `paired_lgbm` |
-| Figure S3 | `code/plot_top_ml_features.py` | runs after `all_ml_run.py` |
+| Figure S3, paired effects | `code/allgcnrun.py`, `code/all_ml_run.py` | `tables` → `paired_gnn`, `paired_lgbm` |
+| Figure S2 | `code/plot_top_ml_features.py` | runs after `all_ml_run.py` |
 
-Paired effect sizes are shown in Figure S4 and quoted in the text rather than in
+Paired effect sizes are shown in Figure S3 and quoted in the text rather than in
 a numbered table. Running only one of the two scripts that produce paired
 statistics gives a partial set of comparisons, which is expected rather than a
 failure.
@@ -40,7 +40,7 @@ failure.
 ## Reproducing the tables without retraining
 
 Everything reported in Tables 2, S2 and S3 can be recomputed from the files in
-`predictions/`, with no GPU and no training. The paired effect sizes of Figure S4
+`predictions/`, with no GPU and no training. The paired effect sizes of Figure S3
 and the text can be recomputed from the same files. Each file holds the fixed
 1771-molecule test set with the true label and one probability column per seed:
 
@@ -116,7 +116,7 @@ Models run cheapest first and are skipped if their results already exist, so an
 interrupted job resumes where it stopped. A model that fails does not abort the
 others. Pass `--force` to recompute.
 
-**5. Figure S3, feature importance.** Reads
+**5. Figure S2, feature importance.** Reads
 `results_classical_ml/feature_importance/importance_*.csv`, which step 4
 writes, so `all_ml_run.py` has to have run first. The script stops with a
 message naming the directory if those files are not there.
@@ -161,7 +161,7 @@ code/
   merge_descriptors.py     joins the three descriptor blocks and the B3DB labels
   allgcnrun.py             graph networks, Tables S2 and S3, paired GCN statistics
   all_ml_run.py            classical models, Table 2, paired LightGBM statistics
-  plot_top_ml_features.py  Figure S3, top-20 feature importance, three tree ensembles
+  plot_top_ml_features.py  Figure S2, top-20 feature importance, three tree ensembles
 data/
   mol2_files.zip           the unoptimised geometries, one .mol2 per compound
   splits/                  the reference model's train and test molecule lists
@@ -201,7 +201,7 @@ Curation drops any column more than 5% missing and any constant column.
 cavity, dispersion and solvent-structure correction (G_cds, kcal/mol), not a
 solvation free energy, and `PE/KE_*` holds the virial ratio. The CSV columns
 keep these names so the scripts and the archived data stay consistent; the
-manuscript calls them G_cds and the virial ratio in Table S1 and Figure S3.
+manuscript calls them G_cds and the virial ratio in Table S1 and Figure S2.
 
 ## Data source
 
